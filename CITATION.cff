@@ -5,7 +5,17 @@ version: 1.1.0
 date-released: 2026-12-04
 type: dataset
 license: CC-BY-4.0
-doi: 10.5281/zenodo.24103509
+doi: 10.5281/zenodo.24103508
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24103508
+    description: "Concept DOI: all versions, resolves to the latest release"
+  - type: doi
+    value: 10.5281/zenodo.24872415
+    description: "Version 1.1.0"
+  - type: doi
+    value: 10.5281/zenodo.24103509
+    description: "Version 1.0.0"
 repository-code: "https://github.com/ESIcenter/codion-ontology"
 abstract: >-
   CODION is an OWL 2 ontology for knowledge-graph representation of
