@@ -1,6 +1,6 @@
 {
   "title": "CODION: Cognitive Operations, Disinformation and Influence Ontology",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "upload_type": "dataset",
   "access_right": "open",
   "license": "cc-by-4.0",
@@ -17,7 +17,7 @@
       "orcid": "0000-0001-5086-311X"
     }
   ],
-  "description": "<p>CODION (Cognitive Operations, Disinformation and Influence Ontology) is an OWL 2 ontology for knowledge-graph representation of disinformation campaigns, influence operations and cognitive warfare. It is organised in five modules: Information and Meaning; Actors and Targeting; Operations; Consequences and Response; and Evidence, Assessment and Context. It separates persistent domain entities from contextual relations and analytical or evidentiary constructs, and uses qualified relations (ActorParticipation, ActorRelationship, TargetingRelation, Assertion and its specialisations) for attribution, targeting and assessment.</p><p>The release contains the ontology (CODION-v1.0.ttl: 187 classes, 472 datatype properties, 252 object properties; self-contained, with a representative subset of DISARM v1.6 as named individuals), six SPARQL competency queries, and a small test graph that exercises them.</p><p>CODION was first released under the name CODO (https://doi.org/10.5281/zenodo.24086889) and renamed before publication to avoid confusion with an unrelated COVID-19 ontology of the same name.</p>",
+  "description": "<p>CODION (Cognitive Operations, Disinformation and Influence Ontology) is an OWL 2 DL ontology for knowledge-graph representation of disinformation campaigns, influence operations and cognitive warfare. It is organised in five modules: Information and Meaning; Actors and Targeting; Operations; Consequences and Response; and Evidence, Assessment and Context. It separates persistent domain entities from contextual relations and analytical or evidentiary constructs, and uses qualified relations (ActorParticipation, ActorRelationship, TargetingRelation, Assertion and its specialisations) for attribution, targeting and assessment.</p><p>Version 1.1.0 adds disjointness axioms, inverse, functional, irreflexive and transitive properties, a property chain, five defined classes, descriptions of all properties, an alignment module with PROV-O, schema.org, W3C ORG, MITRE D3FEND and OWL-Time, and a worked example across all five modules, and a test suite run with the HermiT reasoner (35 tests). The release contains the ontology (191 classes, 257 object properties, 473 datatype properties; self-contained, with a representative subset of DISARM v1.6 as named individuals), the alignment module, six SPARQL competency queries, a test graph, inconsistency tests and HTML documentation.</p>",
   "keywords": [
     "ontology",
     "OWL",
@@ -28,5 +28,11 @@
     "FIMI",
     "DISARM"
   ],
-  "notes": "Accompanies the article 'CODION: An OWL Ontology for Knowledge-Graph Representation of Disinformation Campaigns and Cognitive Warfare' by T. Tagarev and G. Sharkov (under review)."
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24086889",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    }
+  ]
 }
