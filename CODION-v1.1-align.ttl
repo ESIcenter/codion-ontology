@@ -1,0 +1,101 @@
+@prefix codion: <https://ontology.cogops.eu/codion#> .
+@prefix d3f: <http://d3fend.mitre.org/ontologies/d3fend.owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+codion:Activity rdfs:subClassOf prov:Activity .
+
+codion:Actor rdfs:subClassOf prov:Agent .
+
+codion:ArtificialAgent rdfs:subClassOf prov:SoftwareAgent .
+
+codion:Assertion rdfs:subClassOf prov:Entity .
+
+codion:Claim rdfs:subClassOf schema:Claim .
+
+codion:ContentItem rdfs:subClassOf prov:Entity,
+        schema:CreativeWork .
+
+codion:Event rdfs:subClassOf schema:Event .
+
+codion:Evidence rdfs:subClassOf prov:Entity .
+
+codion:FactCheckResult rdfs:subClassOf schema:ClaimReview .
+
+codion:Location rdfs:subClassOf schema:Place .
+
+codion:Organization rdfs:subClassOf org:Organization,
+        prov:Organization .
+
+codion:OrganizationalUnit rdfs:subClassOf org:OrganizationalUnit .
+
+codion:Person rdfs:subClassOf prov:Person,
+        schema:Person .
+
+codion:TechnicalCountermeasure rdfs:subClassOf d3f:DefensiveTechnique .
+
+codion:assertedBy rdfs:subPropertyOf prov:wasAttributedTo .
+
+codion:hasAuthor rdfs:subPropertyOf schema:author .
+
+codion:hasTemporalExtent a owl:ObjectProperty ;
+    rdfs:label "has temporal extent"@en ;
+    rdfs:comment "Links a CODION entity, typically a qualified relation or an assertion, to an OWL-Time instant or interval, as an alternative to its start and end datatype properties."@en ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf time:hasTime .
+
+codion:supportedByEvidence rdfs:subPropertyOf prov:wasDerivedFrom .
+
+<https://ontology.cogops.eu/codion/align> a owl:Ontology ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:title "CODION alignment module"@en ;
+    rdfs:comment "Alignment of CODION with PROV-O, schema.org, the W3C Organization Ontology, MITRE D3FEND and OWL-Time. CODION terms are declared subclasses or subproperties of the external terms, so that data recorded with CODION can also be read with these vocabularies. The external ontologies are not imported; their terms are only declared. STIX 2.1 has no OWL form; its correspondences are given in the accompanying publication."@en ;
+    owl:imports <https://ontology.cogops.eu/codion> ;
+    owl:versionIRI <https://ontology.cogops.eu/codion/align/1.1.0> ;
+    owl:versionInfo "1.1.0" .
+
+d3f:DefensiveTechnique a owl:Class .
+
+time:TemporalEntity a owl:Class .
+
+time:hasTime a owl:ObjectProperty .
+
+org:Organization a owl:Class .
+
+org:OrganizationalUnit a owl:Class .
+
+prov:Activity a owl:Class .
+
+prov:Agent a owl:Class .
+
+prov:Organization a owl:Class .
+
+prov:Person a owl:Class .
+
+prov:SoftwareAgent a owl:Class .
+
+prov:wasAttributedTo a owl:ObjectProperty .
+
+prov:wasDerivedFrom a owl:ObjectProperty .
+
+schema:Claim a owl:Class .
+
+schema:ClaimReview a owl:Class .
+
+schema:CreativeWork a owl:Class .
+
+schema:Event a owl:Class .
+
+schema:Person a owl:Class .
+
+schema:Place a owl:Class .
+
+schema:author a owl:ObjectProperty .
+
+prov:Entity a owl:Class .
+

@@ -1,0 +1,143 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix codion: <https://ontology.cogops.eu/codion#> .
+@prefix disarm: <https://ontology.cogops.eu/codion/disarm#> .
+@prefix ex:     <https://example.org/codion-worked-example#> .
+
+# ===========================================================================
+#  CODION v1.1 worked example: one connected, fictitious case that uses all
+#  five modules. All names, organisations, places and figures are invented.
+#  "Operation Grey Ballot" targets the presidential election in Country A.
+# ===========================================================================
+
+# --- Module C: Operations ---------------------------------------------------
+ex:campaign a codion:Campaign ; rdfs:label "Operation Grey Ballot" ;
+    codion:campaignName "Operation Grey Ballot" ;
+    codion:campaignPursuesObjective ex:objective ;
+    codion:campaignDrivenByMotivation ex:motivation ;
+    codion:exploitsEvent ex:election ;
+    codion:campaignTargetsLocation ex:countryA ;
+    codion:campaignHasTargetingRelation ex:targeting1 ;
+    codion:campaignTargetsAudience ex:undecidedVoters ;
+    codion:campaignUsesTechnique disarm:T0003 , disarm:T0086 , disarm:T0049 , disarm:T0050 ;
+    codion:campaignExploitsVulnerability ex:lowTrust ;
+    codion:usesChannel ex:messengerChannel , ex:newsSite ;
+    codion:usesInfrastructure ex:domain1 ;
+    codion:hasActivity ex:seeding ;
+    codion:campaignProducedEffect ex:harm1 ;
+    codion:campaignTriggeredDetection ex:detection1 .
+ex:objective a codion:ElectoralObjective ; rdfs:label "Depress turnout and trust in the result" .
+ex:motivation a codion:GeopoliticalMotivation ; rdfs:label "Weaken Country A's alignment with its allies" .
+ex:seeding a codion:Activity ; rdfs:label "Seeding of fabricated ballot-destruction claims" ;
+    codion:activityPartOfCampaign ex:campaign .
+ex:incident1 a codion:Incident ; rdfs:label "Ballot-destruction video, election eve" ;
+    codion:incidentPartOfCampaign ex:campaign ;
+    codion:incidentInvolvedContent ex:video1 ;
+    codion:incidentExhibitsTechnique disarm:T0086 .
+ex:domain1 a codion:Infrastructure ; rdfs:label "Look-alike news domain" ; codion:infraType "Domain" .
+
+# --- Module A: Information and Meaning ---------------------------------------
+ex:post1 a codion:SocialPost ; rdfs:label "Post claiming ballots were destroyed in district 7" ;
+    codion:hasAuthor ex:operatorU1 ; codion:postedTo ex:messengerChannel ;
+    codion:makesClaim ex:claim1 ; codion:instanceOfNarrative ex:narrative ; codion:coversTopic ex:topic ;
+    codion:contentPartOfCampaign ex:campaign ; codion:contentExhibitsTechnique disarm:T0003 ;
+    codion:contentReachesAudience ex:undecidedVoters ; codion:coordinatedWith ex:article1 .
+ex:article1 a codion:Article ; rdfs:label "Article repeating the district 7 claim" ;
+    codion:hasAuthor ex:outletM ; codion:publishedOn ex:newsSite ;
+    codion:makesClaim ex:claim1 ; codion:contentPartOfCampaign ex:campaign ;
+    codion:contentReachesAudience ex:undecidedVoters .
+ex:video1 a codion:VideoContent ; rdfs:label "AI-generated video of ballots being burned" ;
+    codion:hasAuthor ex:collectiveP ; codion:postedTo ex:messengerChannel ;
+    codion:makesClaim ex:claim1 ; codion:contentPartOfCampaign ex:campaign ;
+    codion:syntheticImageScore "0.93"^^xsd:float ; codion:contentExhibitsTechnique disarm:T0086 .
+ex:claim1 a codion:Claim ; rdfs:label "Ballots from district 7 were destroyed" ;
+    codion:claimPartOfNarrative ex:narrative ; codion:verifiedBy ex:factCheck1 .
+ex:factCheck1 a codion:FactCheckResult ; rdfs:label "Fact check of the district 7 claim" ;
+    codion:factCheckVerdict "False" ; codion:factCheckOrganization "Fact-check desk F" .
+ex:narrative a codion:Narrative ; rdfs:label "The election is rigged" ;
+    codion:narrativeCoversTopic ex:topic ; codion:narrativeExploitsEvent ex:election .
+ex:topic a codion:Topic ; rdfs:label "Election integrity" .
+ex:messengerChannel a codion:MessengerPlatform ; rdfs:label "Messenger channel 'Truth about the Vote'" .
+ex:newsSite a codion:NewsWebsite ; rdfs:label "Website of Outlet M" ; codion:hostedOn ex:domain1 .
+
+# --- Module B: Actors and Targeting ------------------------------------------
+ex:outletM a codion:Organization ; rdfs:label "Outlet M" ; codion:identificationStatus "Identified" ;
+    codion:stateRelationshipType "StateAffiliated" ; codion:actorHasNetworkPosition ex:position1 .
+ex:collectiveP a codion:InformalCollective ; rdfs:label "Collective known as 'Group P'" ;
+    codion:identificationStatus "Pseudonymous" .
+ex:operatorU1 a codion:Actor ; rdfs:label "Unidentified operator of account 1" ;
+    codion:identificationStatus "Unidentified" ; codion:actorOperatesAccount ex:account1 .
+ex:operatorU2 a codion:Actor ; rdfs:label "Unidentified operator of the bot network" ;
+    codion:identificationStatus "Unidentified" .
+ex:stateX a codion:GeopoliticalEntity ; rdfs:label "State X" ; codion:identificationStatus "Identified" .
+ex:analysisTeam a codion:Organization ; rdfs:label "Analysis team T" ; codion:identificationStatus "Identified" .
+ex:account1 a codion:SockpuppetAccount ; rdfs:label "Account 1" .
+ex:botnet a codion:BotNetwork ; rdfs:label "Bot network B" ;
+    codion:assetOperatedBy ex:operatorU2 ; codion:assetSupportsCampaign ex:campaign .
+ex:participation1 a codion:ActorParticipation ; codion:participatingActor ex:outletM ;
+    codion:participationRelatedEntity ex:campaign ; codion:participationRole "Amplifier" ;
+    codion:participationConfidenceLevel "0.8"^^xsd:float .
+ex:participation2 a codion:ActorParticipation ; codion:participatingActor ex:collectiveP ;
+    codion:participationRelatedEntity ex:campaign ; codion:participationRole "ContentProducer" ;
+    codion:participationConfidenceLevel "0.7"^^xsd:float .
+ex:participation3 a codion:ActorParticipation ; codion:participatingActor ex:operatorU1 ;
+    codion:participationRelatedEntity ex:campaign ; codion:participationRole "Seeder" ;
+    codion:participationConfidenceLevel "0.6"^^xsd:float .
+ex:participation4 a codion:ActorParticipation ; codion:participatingActor ex:operatorU2 ;
+    codion:participationRelatedEntity ex:campaign ; codion:participationRole "Amplifier" ;
+    codion:participationConfidenceLevel "0.6"^^xsd:float .
+ex:electoralCommission a codion:Institution ; rdfs:label "Electoral Commission of Country A" ;
+    codion:identificationStatus "Identified" .
+ex:targeting1 a codion:TargetingRelation ; codion:targetingSource ex:campaign ;
+    codion:targetedEntity ex:electoralCommission ; codion:targetRole "InstitutionalTarget" ;
+    codion:targetingConfidence "0.8"^^xsd:float ; codion:targetRelevantVulnerability ex:lowTrust .
+ex:undecidedVoters a codion:PoliticalAudience ; rdfs:label "Undecided voters in Country A" ;
+    codion:audienceType "PoliticalAudience" ; codion:audienceExhibitsVulnerability ex:lowTrust .
+
+# --- Module D: Consequences and Response -------------------------------------
+ex:lowTrust a codion:LowInstitutionalTrust ; rdfs:label "Low trust in electoral institutions" ;
+    codion:vulnerabilityContributesToEffect ex:effect1 .
+ex:effect1 a codion:ImmediateEffect ; rdfs:label "More exposed undecided voters believe the claim" ;
+    codion:immediateEffectLeadsToOutcome ex:outcome1 .
+ex:outcome1 a codion:Outcome ; rdfs:label "Lower stated intention to vote" ;
+    codion:outcomeManifestsAsImpact ex:impact1 .
+ex:impact1 a codion:InstitutionalImpact ; rdfs:label "Measured fall in trust in the electoral commission" ;
+    codion:impactMagnitude "0.3"^^xsd:float ; codion:impactEscalatesToHarm ex:harm1 .
+ex:harm1 a codion:Harm ; rdfs:label "Damage to the integrity of the election" ;
+    codion:harmCategory "DISINFORM" ; codion:harmSubCategory "ElectionManipulation" .
+ex:countermeasure1 a codion:DetectionCountermeasure ; rdfs:label "Detection of coordinated inauthentic behaviour" ;
+    codion:countermeasureReferencesDisarmCounter disarm:C00011 ;
+    codion:countermeasureMitigatesTechnique disarm:T0050 ; codion:countermeasureAppliedToCampaign ex:campaign .
+ex:countermeasure2 a codion:NarrativeCountermeasure ; rdfs:label "Prebunking of ballot-fraud claims" ;
+    codion:countermeasureReferencesDisarmCounter disarm:C00001 ;
+    codion:countermeasureAddressesNarrative ex:narrative ; codion:countermeasureAppliedToCampaign ex:campaign .
+ex:detection1 a codion:DetectionEvent ; rdfs:label "Detection by platform trust-and-safety team" ;
+    codion:detectionMethod "Temporal co-posting analysis" .
+
+# --- Module E: Evidence, Assessment and Context ------------------------------
+ex:election a codion:ElectoralEvent ; rdfs:label "Presidential election in Country A" .
+ex:countryA a codion:CountryLocation ; rdfs:label "Country A" .
+ex:attribution1 a codion:Assertion ; rdfs:label "Campaign funded by State X" ;
+    codion:assertionSubject ex:campaign ;
+    codion:assertionPredicate "https://ontology.cogops.eu/codion#fundedBy"^^xsd:anyURI ;
+    codion:assertionObject ex:stateX ; codion:assertionConfidence "0.55"^^xsd:float ;
+    codion:assessmentStatus "Probable" ; codion:assertedBy ex:analysisTeam ;
+    codion:supportedByEvidence ex:evidence1 , ex:evidence2 .
+ex:attribution2 a codion:Assertion ; rdfs:label "Group P acts on behalf of State X" ;
+    codion:assertionSubject ex:collectiveP ;
+    codion:assertionPredicate "https://ontology.cogops.eu/codion#actsOnBehalfOf"^^xsd:anyURI ;
+    codion:assertionObject ex:stateX ; codion:assertionConfidence "0.35"^^xsd:float ;
+    codion:assessmentStatus "Possible" ; codion:assertedBy ex:analysisTeam ;
+    codion:supportedByEvidence ex:evidence3 .
+ex:evidence1 a codion:DigitalForensicEvidence ; rdfs:label "Shared payment identifiers in advertising records" .
+ex:evidence2 a codion:DocumentaryEvidence ; rdfs:label "Procurement document naming a State X contractor" .
+ex:evidence3 a codion:BehaviouralEvidence ; rdfs:label "Posting schedule matching State X working hours" .
+ex:topicAssessment1 a codion:TopicAssessment ; codion:assessedTopic ex:topic ;
+    codion:assessmentContextLocation ex:countryA ; codion:assessmentContextEvent ex:election ;
+    codion:topicExploitabilityScore "0.84"^^xsd:float ; codion:topicAssessmentConfidence "0.7"^^xsd:float .
+ex:position1 a codion:NetworkPositionAssertion ; codion:networkPositionSubject ex:outletM ;
+    codion:networkPositionRole "Bridge" ; codion:networkPositionMetric "betweenness centrality" ;
+    codion:networkPositionNetwork "Reposting network, election week" ; codion:networkPositionValue "0.41"^^xsd:float .
+ex:assessment1 a codion:ActorAssessment ; codion:assessedActor ex:operatorU1 ;
+    codion:actorAssessmentMetric "CoordinatedBehaviour" ; codion:actorAssessmentValue "0.88"^^xsd:float .

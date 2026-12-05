@@ -1,0 +1,68 @@
+# CODION v1.1: competency queries CQ7-CQ11 over the worked example (Section 8.7).
+# Run against CODION-v1.1.ttl plus CODION-v1.1-worked-example.ttl.
+# CQ11 needs an OWL reasoner (it uses the property chain); run it on the inferred graph.
+# Queries are separated by lines starting with "#### Q".
+
+#### CQ7 Which actors are attributed to the campaign, directly or through its participants, with what confidence and on what evidence?
+PREFIX codion: <https://ontology.cogops.eu/codion#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?subject ?predicate ?attributedActor ?confidence ?status (GROUP_CONCAT(?evidenceLabel; separator="; ") AS ?evidence)
+WHERE {
+  ?campaign a codion:Campaign .
+  { ?a codion:assertionSubject ?campaign . BIND(?campaign AS ?s) }
+  UNION
+  { ?p codion:participationRelatedEntity ?campaign ; codion:participatingActor ?s .
+    ?a codion:assertionSubject ?s . }
+  ?a codion:assertionPredicate ?predicate ; codion:assertionObject ?attributedActor ;
+     codion:assertionConfidence ?confidence ; codion:assessmentStatus ?status ;
+     codion:supportedByEvidence ?ev .
+  ?ev rdfs:label ?evidenceLabel .
+  ?s rdfs:label ?subject .
+}
+GROUP BY ?subject ?predicate ?attributedActor ?confidence ?status
+ORDER BY DESC(?confidence)
+
+#### CQ8 Which claims spread in the campaign have been fact-checked, with what verdict, and through which channels did they reach which audiences?
+PREFIX codion: <https://ontology.cogops.eu/codion#>
+SELECT DISTINCT ?claim ?verdict ?channel ?audience
+WHERE {
+  ?content codion:contentPartOfCampaign ?campaign ; codion:makesClaim ?claim .
+  ?claim codion:verifiedBy ?fc . ?fc codion:factCheckVerdict ?verdict .
+  OPTIONAL { ?content codion:postedTo|codion:publishedOn ?channel }
+  OPTIONAL { ?content codion:contentReachesAudience ?audience }
+}
+
+#### CQ9 Which DISARM techniques did the campaign use, which vulnerabilities do they exploit, and which countermeasures address them?
+PREFIX codion: <https://ontology.cogops.eu/codion#>
+PREFIX disarm: <https://ontology.cogops.eu/codion/disarm#>
+SELECT ?technique ?vulnerability ?disarmCounter ?appliedCountermeasure
+WHERE {
+  ?campaign codion:campaignUsesTechnique ?technique .
+  OPTIONAL { ?technique codion:techniqueExploitsVulnerability ?vulnerability }
+  OPTIONAL { ?technique disarm:mitigatedBy ?disarmCounter }
+  OPTIONAL { ?appliedCountermeasure codion:countermeasureMitigatesTechnique ?technique ;
+                                   codion:countermeasureAppliedToCampaign ?campaign }
+}
+ORDER BY ?technique
+
+#### CQ10 Which unidentified or pseudonymous actors took part in the campaign, in which roles, and through which accounts or assets?
+PREFIX codion: <https://ontology.cogops.eu/codion#>
+SELECT ?actor ?status ?role ?confidence ?accountOrAsset
+WHERE {
+  ?p codion:participatingActor ?actor ; codion:participationRelatedEntity ?campaign ;
+     codion:participationRole ?role ; codion:participationConfidenceLevel ?confidence .
+  ?actor codion:identificationStatus ?status .
+  FILTER(?status != "Identified")
+  OPTIONAL { { ?actor codion:actorOperatesAccount ?accountOrAsset } UNION { ?accountOrAsset codion:assetOperatedBy ?actor } }
+}
+ORDER BY ?status ?actor
+
+#### CQ11 Which harms are documented for the campaign, and from which vulnerabilities do they trace? (needs a reasoner)
+PREFIX codion: <https://ontology.cogops.eu/codion#>
+SELECT ?campaign ?harm ?subCategory ?impact ?vulnerability
+WHERE {
+  ?campaign a codion:CampaignWithDocumentedHarm ; codion:campaignProducedEffect ?harm .
+  ?harm a codion:Harm ; codion:harmSubCategory ?subCategory .
+  ?impact codion:impactEscalatesToHarm ?harm .
+  ?vulnerability codion:vulnerabilityContributesToImpact ?impact .
+}

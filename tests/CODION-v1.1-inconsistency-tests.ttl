@@ -1,0 +1,38 @@
+# CODION v1.1 inconsistency tests: each block, loaded alone with the ontology, must make the graph inconsistent.
+# Blocks are separated by lines starting with "#### T".
+
+#### T claim-and-narrative
+@prefix codion: <https://ontology.cogops.eu/codion#> .
+@prefix ex: <https://example.org/codion-test#> .
+ex:x1 a codion:Claim , codion:Narrative .
+
+#### T account-and-actor
+@prefix codion: <https://ontology.cogops.eu/codion#> .
+@prefix ex: <https://example.org/codion-test#> .
+ex:x2 a codion:Account , codion:Actor .
+
+#### T fact-check-on-narrative
+@prefix codion: <https://ontology.cogops.eu/codion#> .
+@prefix ex: <https://example.org/codion-test#> .
+ex:x3 a codion:Narrative ; codion:verifiedBy ex:fc9 . ex:fc9 a codion:FactCheckResult .
+
+#### T effect-at-two-stages
+@prefix codion: <https://ontology.cogops.eu/codion#> .
+@prefix ex: <https://example.org/codion-test#> .
+ex:x4 a codion:ImmediateEffect , codion:Harm .
+
+#### T two-identification-statuses
+@prefix codion: <https://ontology.cogops.eu/codion#> .
+@prefix ex: <https://example.org/codion-test#> .
+ex:x5 a codion:Actor ; codion:identificationStatus "Identified" , "Unidentified" .
+
+#### T invalid-identification-status
+@prefix codion: <https://ontology.cogops.eu/codion#> .
+@prefix ex: <https://example.org/codion-test#> .
+ex:x6 a codion:Actor ; codion:identificationStatus "Unknown" .
+
+#### T claim-contradicts-itself
+@prefix codion: <https://ontology.cogops.eu/codion#> .
+@prefix ex: <https://example.org/codion-test#> .
+ex:x7 a codion:Claim ; codion:claimContradictsClaim ex:x7 .
+

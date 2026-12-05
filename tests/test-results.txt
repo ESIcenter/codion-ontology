@@ -1,0 +1,52 @@
+== OWL 2 DL profile
+PASS  CODION-v1.1.ttl is in OWL 2 DL
+== Release check (not counted among the ontology tests): Turtle and RDF/XML files identical in content
+OK    CODION-v1.1.owl has the same 5786 statements as CODION-v1.1.ttl
+== Metrics (OWL API, as reported by Protégé)
+annotation_property_count	25
+axiom_count	5584
+class_count	191
+dataproperty_count	473
+expressivity	RRESTRCUCINTERIF(D)
+individual_count	130
+logical_axiom_count	2610
+obj_property_count	257
+== Consistency and expected inferences (HermiT; ontology + alignment + test graph)
+PASS  consistent
+PASS  post1 is CoordinatedContent (defined class)
+PASS  post2 coordinatedWith post1 (symmetric)
+PASS  tr1 is InstitutionalTargeting (defined class)
+PASS  tr2 is not InstitutionalTargeting
+PASS  claim1 is FactCheckedClaim (defined class)
+PASS  attr1 is EvidencedAssertion (defined class)
+PASS  campaign1 is CampaignWithDocumentedHarm (defined class)
+PASS  vuln1 vulnerabilityContributesToImpact impact1 (property chain)
+PASS  narrative1 narrativeIncludesClaim claim1 (inverse)
+PASS  ev1 evidenceSupports attr1 (inverse)
+PASS  actorA actorHasParticipation part1 (inverse)
+PASS  actorA is prov:Agent (alignment)
+PASS  fc1 is schema:ClaimReview (alignment)
+PASS  electoralCommission is org:Organization (alignment)
+== Inconsistency tests (each must be detected)
+PASS  detected: account-and-actor
+PASS  detected: claim-and-narrative
+PASS  detected: claim-contradicts-itself
+PASS  detected: effect-at-two-stages
+PASS  detected: fact-check-on-narrative
+PASS  detected: invalid-identification-status
+PASS  detected: two-identification-statuses
+== Competency queries (no reasoner; expected 1, 2, 1, 1, 1, 6 rows)
+PASS  Q1 Coordinated behaviour across content and actors (8.1): 1 row(s)
+PASS  Q2 Targeting institutions and decision processes (8.2): 2 row(s)
+PASS  Q3 Operational role versus measured network position (8.3): 1 row(s)
+PASS  Q4 Vulnerability-to-harm pathway (8.4): 1 row(s)
+PASS  Q5 Context-specific topic exploitability (8.5): 1 row(s)
+PASS  Q6 Audience progression from intended to affected (8.6): 6 row(s)
+== Worked example (CQ7-CQ11; expected 2, 3, 6, 3 rows, and CQ11: 0 rows asserted, 1 row inferred)
+PASS  worked example consistent
+PASS  CQ7: 2 row(s) asserted, 2 inferred
+PASS  CQ8: 3 row(s) asserted, 3 inferred
+PASS  CQ9: 6 row(s) asserted, 6 inferred
+PASS  CQ10: 3 row(s) asserted, 3 inferred
+PASS  CQ11: 0 row(s) asserted, 1 inferred
+== 35 passed, 0 failed
