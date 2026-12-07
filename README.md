@@ -113,6 +113,10 @@ To cite all versions, use https://doi.org/10.5281/zenodo.24103508, which always 
 
 See also `CITATION.cff`.
 
+## Method
+
+The method used to develop CODION, with templates for each step, the scripts that produce the comparison figures and the CODION tables as a worked example, is published separately: https://github.com/ESIcenter/ontology-derivation-method (https://doi.org/10.5281/zenodo.24919608).
+
 ## Earlier name
 
 CODION was first released under the name CODO (https://doi.org/10.5281/zenodo.24086889). Before publication it was renamed, to avoid confusion with an unrelated COVID-19 ontology of the same name.
