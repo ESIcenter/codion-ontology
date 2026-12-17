@@ -8,7 +8,7 @@ Version 1.1 answers the reviews of the accompanying article. It adds axioms, doc
 
 - **Disjointness.** Seven `owl:AllDisjointClasses` axioms (the 28 main categories of the ontology; the five actor types; the four effect stages; the four kinds of vulnerability; the six kinds of location; the four kinds of assertion; the four affective annotations) and 39 `owl:disjointWith` axioms for classes that may overlap with some categories but not others (Channel, Infrastructure, AudienceSegment, Evidence, CoordinatedNetwork).
 - **Inverse properties.** Five new properties (`actorHasParticipation`, `topicHasAssessment`, `authorOf`, `narrativeIncludesClaim`, `evidenceSupports`) and two existing pairs declared inverse; 13 inverse pairs in all.
-- **Property characteristics.** 73 functional properties, 4 irreflexive properties (`claimContradictsClaim`, `narrativeContradicts`, `objectiveConflictsWith`, `motivationConflictsWith`) and 4 transitive properties (`subtopicOf`, `locationPartOf`, `partOfPlatformEcosystem`, `disarm:tacticallyPrecedes`).
+- **Property characteristics.** 74 functional properties, 4 irreflexive properties (`claimContradictsClaim`, `narrativeContradicts`, `objectiveConflictsWith`, `motivationConflictsWith`) and 4 transitive properties (`subtopicOf`, `locationPartOf`, `partOfPlatformEcosystem`, `disarm:tacticallyPrecedes`).
 - **Property chain.** `vulnerabilityContributesToEffect` ∘ `immediateEffectLeadsToOutcome` ∘ `outcomeManifestsAsImpact` ⊑ `vulnerabilityContributesToImpact`.
 - **Defined classes.** `FactCheckedClaim`, `CoordinatedContent`, `InstitutionalTargeting`, `CampaignWithDocumentedHarm`, `EvidencedAssertion`.
 - **identificationStatus.** A functional datatype property of Actor with the values Identified, Pseudonymous and Unidentified.

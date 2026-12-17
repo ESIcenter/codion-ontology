@@ -64,7 +64,7 @@ The DISARM individuals are a representative subset of DISARM v1.6, which defines
 Version 1.1 adds the axioms needed for a reasoner to check data and to derive new facts:
 
 - **Disjointness.** The main categories of the ontology are pairwise disjoint (for example Actor, Account and OperationalAsset; Claim, Narrative and Topic; the four stages ImmediateEffect, Outcome, Impact and Harm), so that a reasoner reports an individual classified in two incompatible categories.
-- **Property characteristics.** 13 pairs of inverse properties, 73 functional properties (the roles of qualified relations and their confidence, value and time properties), 23 symmetric, 4 irreflexive and 4 transitive properties.
+- **Property characteristics.** 13 pairs of inverse properties, 74 functional properties (the roles of qualified relations and their confidence, value and time properties), 23 symmetric, 4 irreflexive and 4 transitive properties.
 - **Property chain.** `vulnerabilityContributesToEffect` followed by `immediateEffectLeadsToOutcome` and `outcomeManifestsAsImpact` implies `vulnerabilityContributesToImpact`.
 - **Defined classes.** `FactCheckedClaim`, `CoordinatedContent`, `InstitutionalTargeting`, `CampaignWithDocumentedHarm` and `EvidencedAssertion`, whose members are inferred.
 - **Unidentified actors.** Being unknown is a state of knowledge, not a kind of actor. The property `identificationStatus` (Identified, Pseudonymous or Unidentified) replaces the class `UnknownActor`; each unidentified actor is represented by its own instance.
